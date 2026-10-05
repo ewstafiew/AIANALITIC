@@ -73,13 +73,19 @@ class DeepSeekAnalyzer(private val apiKey: String = "") {
             request.setHeader("Content-Type", "application/json")
             
             val prompt = """
+                Сравни событие аналитики с документацией.
+                Проверь:
+                1. Все ли параметры из разметки (attributes) есть в событии — перечисли отсутствующие.
+                2. Есть ли в событии лишние параметры, которых нет в разметке.
+                3. Соответствуют ли значения типам данных и примерам из описания параметров (если описание есть).
+                4. Совпадают ли chapter, page, block, element, action с разметкой.
+                Ответь кратко, по пунктам, на русском.
+                
                 событие:
                 $eventText
                 
                 дока:
                 $documentationText
-                
-                сравни:
             """.trimIndent()
             
             val requestBody = JsonObject().apply {
